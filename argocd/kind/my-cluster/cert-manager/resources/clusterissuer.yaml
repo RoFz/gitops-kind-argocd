@@ -1,0 +1,18 @@
+---
+# This ClusterIssuer references a CA secret that must be created manually
+# before ArgoCD syncs this resource.
+#
+# Create the secret with:
+#   kubectl create secret tls internal-ca \
+#     --cert=ca.crt \
+#     --key=ca.key \
+#     --namespace cert-manager
+#
+# The secret name must match spec.ca.secretName below.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: internal-ca
+spec:
+  ca:
+    secretName: internal-ca

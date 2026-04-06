@@ -1,0 +1,11 @@
+---
+# Kubernetes Dashboard v3+ uses Kong as an internal proxy serving HTTPS.
+# This ServersTransport tells Traefik to skip verification of Kong's
+# self-signed certificate when proxying to the backend.
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: insecure-transport
+  namespace: kubernetes-dashboard
+spec:
+  insecureSkipVerify: true
